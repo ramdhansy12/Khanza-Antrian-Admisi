@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.8.0.final using JasperReports Library version 6.8.0-2ed8dfabb690ff337a5797129f2cd92902b0c87b  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="rptAntriLoket" pageWidth="227" pageHeight="213" columnWidth="227" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="57e2d076-92c4-4e23-9b3d-34775e15092c">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="lokal"/>
+	<parameter name="namars" class="java.lang.String"/>
+	<parameter name="alamatrs" class="java.lang.String"/>
+	<parameter name="kotars" class="java.lang.String"/>
+	<parameter name="propinsirs" class="java.lang.String"/>
+	<parameter name="kontakrs" class="java.lang.String"/>
+	<parameter name="logo" class="java.io.InputStream"/>
+	<queryString>
+		<![CDATA[select date_format(antriloketcetak.tanggal,'%d-%m-%Y') as tanggal,antriloketcetak.nomor,antriloketcetak.jam from antriloketcetak]]>
+	</queryString>
+	<field name="tanggal" class="java.lang.String"/>
+	<field name="nomor" class="java.lang.String"/>
+	<field name="jam" class="java.sql.Time"/>
+	<detail>
+		<band height="213" splitType="Prevent">
+			<rectangle>
+				<reportElement mode="Opaque" x="0" y="0" width="227" height="5" forecolor="#006666" backcolor="#006666" uuid="a0000001-0000-4000-8000-000000000001"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<image scaleImage="RetainShape" hAlign="Left" vAlign="Middle" onErrorType="Blank">
+				<reportElement x="10" y="10" width="30" height="32" uuid="a0000001-0000-4000-8000-000000000002"/>
+				<imageExpression><![CDATA[$P{logo}]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="40" y="10" width="177" height="12" uuid="a0000001-0000-4000-8000-000000000003"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{namars}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="40" y="22" width="177" height="17" forecolor="#444444" uuid="a0000001-0000-4000-8000-000000000004"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="Tahoma" size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{alamatrs}+", "+$P{kotars}+", "+$P{propinsirs}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="40" y="39" width="177" height="9" forecolor="#444444" uuid="a0000001-0000-4000-8000-000000000005"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="Tahoma" size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{kontakrs}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="10" y="50" width="207" height="1" forecolor="#BBBBBB" uuid="a0000001-0000-4000-8000-000000000006"/>
+			</line>
+			<rectangle radius="8">
+				<reportElement mode="Opaque" x="57" y="56" width="113" height="16" forecolor="#006666" backcolor="#006666" uuid="a0000001-0000-4000-8000-000000000007"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="57" y="56" width="113" height="16" forecolor="#FFFFFF" uuid="a0000001-0000-4000-8000-000000000008"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ANTRIAN ADMISI]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="77" width="207" height="9" forecolor="#444444" uuid="a0000001-0000-4000-8000-000000000009"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="6.5"/>
+				</textElement>
+				<text><![CDATA[NOMOR ANTRIAN ANDA]]></text>
+			</staticText>
+			<rectangle radius="10">
+				<reportElement x="28" y="88" width="171" height="58" forecolor="#006666" uuid="a0000001-0000-4000-8000-00000000000a"/>
+				<graphicElement>
+					<pen lineWidth="2.0" lineColor="#006666"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement x="28" y="88" width="171" height="58" uuid="a0000001-0000-4000-8000-00000000000b"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="42" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nomor}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="10" y="153" width="188" height="8" forecolor="#444444" uuid="a0000001-0000-4000-8000-00000000000c"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="6"/>
+				</textElement>
+				<text><![CDATA[TANGGAL & JAM]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="10" y="161" width="188" height="13" uuid="a0000001-0000-4000-8000-00000000000d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tanggal}]]></textFieldExpression>
+			</textField>
+			<line direction="BottomUp">
+				<reportElement x="200" y="155" width="1" height="19" forecolor="#BBBBBB" uuid="a0000001-0000-4000-8000-00000000000e"/>
+			</line>
+			<line>
+				<reportElement x="10" y="180" width="207" height="1" forecolor="#BBBBBB" uuid="a0000001-0000-4000-8000-000000000011">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.75" lineStyle="Dashed" lineColor="#999999"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="10" y="184" width="207" height="9" forecolor="#222222" uuid="a0000001-0000-4000-8000-000000000012"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="6.5"/>
+				</textElement>
+				<text><![CDATA[Mohon menunggu hingga nomor Anda dipanggil]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Opaque" x="0" y="199" width="227" height="14" forecolor="#006666" backcolor="#006666" uuid="a0000001-0000-4000-8000-000000000013"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="199" width="227" height="14" forecolor="#FFFFFF" uuid="a0000001-0000-4000-8000-000000000014"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="7" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[Terima Kasih Atas Kepercayaan Anda]]></text>
+			</staticText>
+		</band>
+	</detail>
+</jasperReport>
